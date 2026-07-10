@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: school-system-postgres
+    environment:
+      POSTGRES_DB: school_db
+      POSTGRES_USER: school_user
+      POSTGRES_PASSWORD: school_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - school_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  school_postgres_data:
+
