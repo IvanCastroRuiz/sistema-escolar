@@ -66,7 +66,18 @@ cp .env.example .env.local
 cd backend
 npx prisma generate
 npx prisma migrate dev
+npx prisma db seed
 ```
+
+## Acceso al sistema: base de datos
+
+La fase `implement-access-system-database` agrega solo estructura de base de datos para acceso futuro:
+
+- Modelos Prisma: `User`, `Role`, `UserRole`, `TeacherProfile`, `StudentProfile`, `GuardianProfile`.
+- Enums Prisma: `UserStatus` (`ACTIVE`, `INACTIVE`, `BLOCKED`) y `RoleCode` (`ADMIN`, `TEACHER`, `STUDENT`, `GUARDIAN`).
+- Seed inicial de roles base con `npx prisma db seed`.
+
+Esta fase no implementa login, JWT, guards, Passport, middleware frontend ni pantalla de login.
 
 ## Ejecutar backend
 
